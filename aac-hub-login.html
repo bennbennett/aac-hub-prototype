@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — AAC Hub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   AAC Hub — Login (front door)
+   The only page with no sidebar, no topbar, no chrome.
+   Single branded moment: mark, welcome, one button.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p { margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; background: none; border: none; padding: 0; color: inherit; }
+img, svg { display: block; }
+
+:root {
+  --bg-app:        #FAFAF7;
+  --bg-card:       #FFFFFF;
+  --bg-subtle:     #F4F2EC;
+
+  --border:        #E9E6DD;
+  --border-light:  #F2EFE7;
+  --border-strong: #D6D2C5;
+
+  --text-primary:   #1A1814;
+  --text-secondary: #6A655B;
+  --text-muted:     #9A958A;
+
+  --primary:        #1F6E69;
+  --primary-hover:  #155551;
+  --primary-tint:   #E7F1EF;
+  --primary-line:   #B8D6D2;
+
+  --s-1:  4px;  --s-2:  8px;  --s-3: 12px;  --s-4: 16px;
+  --s-5: 20px;  --s-6: 24px;  --s-7: 28px;  --s-8: 32px;
+  --s-10: 40px; --s-12: 48px;
+
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:  'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --r-sm: 4px;  --r-md: 8px;  --r-lg: 12px;  --r-pill: 999px;
+
+  --sh-xs: 0 1px 2px rgba(28, 24, 16, 0.04);
+  --sh-sm: 0 2px 6px rgba(28, 24, 16, 0.05);
+}
+
+html, body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01" 1, "cv11" 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ padding-bottom: 46px;}
+
+/* ============================================================
+   LOGIN COMPOSITION
+   Centered vertically and horizontally. ~380px max width.
+   ============================================================ */
+.login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 380px;
+  padding: var(--s-10);
+}
+
+/* Brand — larger than sidebar version */
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-4);
+  margin-bottom: var(--s-10);
+}
+.login-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 8px rgba(31, 110, 105, 0.3);
+}
+.login-wordmark {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+/* Welcome text */
+.login-title {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: var(--s-2);
+}
+.login-subtitle {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  letter-spacing: -0.003em;
+  margin-bottom: var(--s-8);
+  max-width: 300px;
+}
+
+/* ============================================================
+   GOOGLE SIGN-IN BUTTON
+   Follows Google's branding pattern for trust —
+   white surface, full-color G icon, our radius + shadow.
+   ============================================================ */
+.login-google {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 13px 28px 13px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.005em;
+  box-shadow: var(--sh-xs);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  cursor: pointer;
+  margin-bottom: var(--s-12);
+}
+.login-google:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--sh-sm);
+  transform: translateY(-1px);
+}
+.login-google:active {
+  transform: translateY(0.5px);
+  box-shadow: var(--sh-xs);
+}
+.login-google svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Footer */
+.login-footer {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: -0.003em;
+}
+
+
+/* Prototype navigation bar */
+.proto-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: #1A1814; color: #FAFAF7; display: flex; align-items: center;
+  justify-content: center; gap: 6px; padding: 10px 16px;
+  font-family: 'DM Sans', -apple-system, sans-serif; font-size: 12px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.15); }
+.proto-bar a { color: #B8D6D2; text-decoration: none; padding: 5px 10px;
+  border-radius: 6px; font-weight: 500; transition: all 120ms ease;
+  white-space: nowrap; }
+.proto-bar a:hover { background: rgba(255,255,255,0.1); color: #E7F1EF; }
+.proto-bar a.proto-current { background: #1F6E69; color: white; font-weight: 600; }
+.proto-bar .proto-sep { color: #6A655B; margin: 0 2px; }
+.proto-bar .proto-label { color: #9A958A; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; font-size: 10px;
+  margin-right: 8px; }
+
+</style>
+</head>
+<body>
+
+<div class="login">
+
+  <!-- Brand -->
+  <div class="login-brand">
+    <div class="login-mark">A</div>
+    <span class="login-wordmark">AAC Hub</span>
+  </div>
+
+  <!-- Welcome -->
+  <h1 class="login-title">Welcome back.</h1>
+  <p class="login-subtitle">Sign in to continue to your students.</p>
+
+  <!-- Google sign-in -->
+  <a class="login-google" href="aac-hub-dashboard-v3.html">
+    <!-- Google "G" icon (full color for trust/recognition) -->
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+    </svg>
+    Sign in with Google
+  </a>
+
+  <!-- Footer -->
+  <p class="login-footer">For Escondido Union School District staff</p>
+
+</div>
+
+
+<nav class="proto-bar">
+  <span class="proto-label">Prototype</span>
+  <a href="aac-hub-login.html" class="proto-current">Login</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-dashboard-v3.html">Today</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-dashboard-empty.html">Caught up</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-my-students.html">Roster</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-student-detail.html">Student</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-student-detail-c2.html">Compact</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-resources-v3.html">Resources</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-resource-topic.html">Topic</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-tickets.html">Tickets</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-ticket-detail.html">Ticket</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-new-ticket.html">New Ticket</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-new-referral.html">New Referral</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-form-wizard.html">Form</a>
+  <span class="proto-sep">/</span>
+  <a href="aac-hub-settings.html">Settings</a>
+</nav>
+</body>
+</html>
